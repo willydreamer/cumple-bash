@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños mi Abril!</title>
+
+    <link rel="icon" href="assets/torta.png" type="image/png">
+    
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <!-- ESTILOS (Copia esto en styles.css) -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo" onclick="showSection('home')">🦇 Abril's Day</a>
+        <ul class="nav-menu">
+            <li><button class="nav-btn active" onclick="showSection('home')">Inicio</button></li>
+            <li><button class="nav-btn" onclick="showSection('gallery')">Galería</button></li>
+            <li><button class="nav-btn" onclick="showSection('message')">Carta</button></li>
+        </ul>
+    </nav>
+
+    <!-- SECCIÓN 1: INICIO -->
+    <section id="home" class="section active">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>¡Feliz Cumpleaños mi Abril!</h1>
+                <h2>Para mi bióloga apasionada ❤️</h2>
+                <button class="cta-btn" onclick="celebrate()">¡Celebrar! 🎉</button>
+            </div>
+            <div class="hero-visuals">
+                <img src="assets/torta.png" 
+                     onerror="this.src='https://placehold.co/150x150/ff9a9e/white?text=Pastel+3D&font=roboto'" 
+                     alt="Pastel" class="float-img img-cake">
+                
+                <img src="assets/adn.png" 
+                     onerror="this.src='https://placehold.co/120x120/a18cd1/white?text=ADN&font=roboto'"
+                     alt="ADN" class="float-img img-dna">
+                
+                <img src="assets/bat.png" 
+                     alt="Murciélago Kawaii" class="float-img img-bat">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: GALERÍA -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2 class="section-title">Nuestras Memorias 📸</h2>
+            <div class="gallery-grid">
+                <div class="polaroid">
+                    <img src="assets/foto3.jpeg" 
+                         onerror="this.src='https://placehold.co/400x500/27272a/666?text=Foto+1'"
+                         alt="Nosotros">
+                    <div class="polaroid-caption">Inicios</div>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/foto2.jpeg" 
+                         onerror="this.src='https://placehold.co/400x500/27272a/666?text=Foto+2'"
+                         alt="Viaje">
+                    <div class="polaroid-caption">Mi churra</div>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/foto1.jpeg" 
+                         onerror="this.src='https://placehold.co/400x500/27272a/666?text=Foto+3'"
+                         alt="Locura">
+                    <div class="polaroid-caption">Felicidad</div>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/foto4.jpeg" 
+                         onerror="this.src='https://placehold.co/400x500/27272a/666?text=Foto+3'"
+                         alt="Locura">
+                    <div class="polaroid-caption">Alegría</div>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/foto5.jpeg" 
+                         onerror="this.src='https://placehold.co/400x500/27272a/666?text=Foto+3'"
+                         alt="Locura">
+                    <div class="polaroid-caption">Salidas locas</div>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/foto6.jpeg" 
+                         onerror="this.src='https://placehold.co/400x500/27272a/666?text=Foto+3'"
+                         alt="Locura">
+                    <div class="polaroid-caption">Amigos</div>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/foto8.jpeg" 
+                         onerror="this.src='https://placehold.co/400x500/27272a/666?text=Foto+3'"
+                         alt="Locura">
+                    <div class="polaroid-caption">Match</div>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/foto9.jpeg" 
+                         onerror="this.src='https://placehold.co/400x500/27272a/666?text=Foto+3'"
+                         alt="Locura">
+                    <div class="polaroid-caption">Aventura</div>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/foto10.jpeg" 
+                         onerror="this.src='https://placehold.co/400x500/27272a/666?text=Foto+3'"
+                         alt="Locura">
+                    <div class="polaroid-caption">Navidad</div>
+                </div>
+                <div class="polaroid">
+                    <img src="assets/foto11.jpeg" 
+                         onerror="this.src='https://placehold.co/400x500/27272a/666?text=Foto+3'"
+                         alt="Locura">
+                    <div class="polaroid-caption">Ojitos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: MENSAJE -->
+    <section id="message" class="section">
+        <div class="container message-container">
+            <h2 class="section-title">Carta para mi Amorchis 💌</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Haz clic en el sobre para abrirlo</p>
+            
+            <div class="envelope-wrapper" onclick="toggleEnvelope()">
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter">
+                        <h3>Querida Abril,</h3>
+                        <p>
+                            En este día tan especial, quiero celebrar no solo tu cumpleaños, sino la persona increíble y maravillosa que eres. 
+                            Tu pasión por la biología y los murciélagos me inspiran demasiado sobre lo que realmente nos apasiona.
+                        </p>
+                        <p>
+                            Gracias por ser mi compañera de aventuras y la complice de mis locuras. Quiero caminar a tu lado siempre y seguir construyendo 
+                            esta bonita historia de amor.
+                        </p>
+                        <p>
+                            Deseo que este nuevo año te abrace con sonrisas infinitas y un amor que te cuide tanto como yo quiero hacerlo.
+                        </p>
+                        <p><strong>¡Te amo mucho, mi caramandunga!</strong></p>
+                        <p>Con amor, Willy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
