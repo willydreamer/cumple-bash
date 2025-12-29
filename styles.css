@@ -393,25 +393,72 @@
         }
 
         /* Responsive */
-        @media (max-width: 768px) {
-            .hero-content {
-                flex-direction: column-reverse;
-                text-align: center;
-                height: auto;
-                padding-top: 20px;
-            }
+        /* --- Responsive Móvil (Corregido) --- */
+        /* --- CORRECCIÓN RESPONSIVE PARA SECCIÓN INICIO --- */
+@media (max-width: 768px) {
+    
+    /* 1. El contenedor Padre: Le decimos que su altura sea automática (que crezca lo necesario) */
+    .hero-content {
+        display: flex !important;
+        flex-direction: column !important; /* Texto arriba, imágenes abajo */
+        height: auto !important; /* IMPORTANTE: Quita la altura fija de pantalla completa */
+        min-height: 100vh; /* Al menos el alto de la pantalla, pero puede crecer más */
+        justify-content: flex-start !important;
+        padding-top: 40px;
+        padding-bottom: 40px;
+        gap: 0px !important; /* Quitamos gap para controlar espacio manualmente */
+    }
 
-            .hero-text h1 { font-size: 2.5rem; }
-            .navbar { width: 95%; padding: 0.5rem 1rem; }
-            
-            .hero-visuals { height: 350px; width: 100%; }
-            .img-bat { width: 200px; }
-            
-            .envelope-wrapper { width: 300px; height: 180px; }
-            .envelope::before { border-left: 150px solid #3b0764; border-bottom: 90px solid #3b0764; border-top: 90px solid transparent; }
-            .envelope::after { border-right: 150px solid #3b0764; border-bottom: 90px solid #3b0764; border-top: 90px solid transparent; }
-            .flap { border-left: 150px solid transparent; border-right: 150px solid transparent; border-top: 100px solid #5b21b6; }
-            .pocket { border-left: 150px solid transparent; border-right: 150px solid transparent; border-bottom: 100px solid #2e1065; }
-            .letter { width: 280px; height: 300px; }
-        }
-  
+    /* 2. El Texto: Aseguramos que tenga su propio espacio arriba */
+    .hero-text {
+        width: 100% !important;
+        text-align: center !important;
+        margin-bottom: 20px !important; /* Empuja las imágenes hacia abajo */
+        position: relative;
+        z-index: 20; /* Asegura que el texto esté POR ENCIMA si algo lo toca */
+    }
+
+    /* 3. El Contenedor de Imágenes: RESERVAR ESPACIO FÍSICO */
+    /* Este es el truco: Creamos una caja invisible debajo del texto para que vivan las imágenes */
+    .hero-visuals {
+        width: 100% !important;
+        height: 350px !important; /* Altura fija reservada solo para imágenes */
+        position: relative !important;
+        display: block !important;
+        margin-top: -340px;
+        /* background: rgba(255,0,0,0.1); <--- Descomenta esto si quieres ver la caja invisible */
+    }
+
+    /* 4. Las Imágenes: Las obligamos a quedarse dentro de su caja reservada (.hero-visuals) */
+    
+    /* El Murciélago */
+    .img-bat {
+        width: 160px !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        z-index: 5;
+    }
+
+    /* El ADN */
+    .img-dna {
+        width: 250px !important;
+        top: 10% !important;
+        right: -10px !important;
+        opacity: 0.3 !important;
+        z-index: 1;
+    }
+
+    /* El Pastel */
+    .img-cake {
+        width: 90px !important;
+        bottom: 20px !important;
+        left: 20px !important;
+        z-index: 6;
+    }
+
+    /* Corrección extra para que el menú no tape el título */
+    .section {
+        padding-top: 100px !important;
+    }
+}
